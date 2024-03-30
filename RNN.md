@@ -20,12 +20,12 @@ RNN은 각 시점(Time step)의 데이터가 이전의 데이터와 독립적이
 순환 신경망은 연속형 데이터를 순서대로 입력받아 처리하며 각 시점마다 은닉 상태(Hidden state)의 형태로 저장한다. 각 시점의 데이터를 입력으로 받아 은닉 상태와 출력값을 계산하는 노드들을
  순환 신경망의 셀이라 한다.
 ******![](https://velog.velcdn.com/images%2Fyuns_u%2Fpost%2Fccbb28ea-fa08-4d23-804e-419e6f578e4b%2Fimage.png)******
-###### 위 사진은 순환 신경망의 예시이다. 출처:[link](https://velog.io/@yuns_u/%EC%88%9C%ED%99%98-%EC%8B%A0%EA%B2%BD%EB%A7%9DRNN-Recurrent-Neural-Network)
+ > 위 사진은 순환 신경망의 예시이다. 출처:[link](https://velog.io/@yuns_u/%EC%88%9C%ED%99%98-%EC%8B%A0%EA%B2%BD%EB%A7%9DRNN-Recurrent-Neural-Network)
 
 여기서 ht는 이렇게 계산된다.
 
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/e4a1ae97-03b3-47f1-a710-672e5f269ea8)
-###### 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:306
+ 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:306
 O는 활성화 함수고 h(t-1)는 t-1시점의 은닉 상태, x(t)는 현시점의 입력값, W(hh)는 이전 시점의 은닉 상태 h(t-1)에 대한 가중치, W(xh)는 현재 시점 x(t)에 관한 가중치 이고 b(h)는 현재 시점의 은닉 상태 h(t)의 편향 값이다.
 ***
 
@@ -33,7 +33,7 @@ O는 활성화 함수고 h(t-1)는 t-1시점의 은닉 상태, x(t)는 현시점
 출력값은 이렇게 계산된다.
 
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/4605494b-628d-4425-ad4f-edfbbf501103)
-###### 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:307
+ > 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:307
 W(hy)는 현재 시점의 은닉상태 h(t)에 대한 가중치이고 b(y)는 출력값 y(t)에 관한 편향을 의미한다.
 ***
 
@@ -44,7 +44,7 @@ W(hy)는 현재 시점의 은닉상태 h(t)에 대한 가중치이고 b(y)는 �
 이미지 데이터를 입력 받으면 이미지에 대한 설명을 출력하는 이미지 캡셔닝 모델이 그 예시가 될 수 있다.
 
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/2a1b259e-eecd-4573-baf4-c12bfa24c149)
-###### 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:308
+ > 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:308
 ***
 
 ## 3. 다대일 구조
@@ -52,7 +52,7 @@ W(hy)는 현재 시점의 은닉상태 h(t)에 대한 가중치이고 b(y)는 �
 다대일 구조(Many-to-One)는 여러개의 연속적인 입력에 대해 하나의 출력값을 생성하는 순환 신경망이다.
 
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/91a6de0d-6026-4093-af1b-4998e6fa1e51)
-###### 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:308
+ > 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:308
 ***
 
 예시로 감성 분류 분야에서 다대일 구조를 사용하여 특정 문장를 입력하면 그 사람의 주된 감정 상태가 무엇인시 예측하는 모델이 있다.(이것은 snow-ball 2023 2학기 프로젝트에서 만들었다.)
