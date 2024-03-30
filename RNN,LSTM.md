@@ -169,7 +169,7 @@ batch_first가 True라면 입력을
 **참고로 hidden값의 shape는 batch_fist의 유무에 상관없이 항상(계층수(양방향 이면 두배), 배치 크기, 입력 특성 크기)이다. 따라서 헷갈리 수 있으므로 batch_first를 False로 두는 것도 나쁘지 않다.**
 
 **참고로 "은닉층의 shape와 입력층의 shape가 다른데 어떻게 연산을 하는거냐?" 라고 묻는다면 대답해주는게  인지상정 파이토치 내에서는 가중치를 이용해 차원을 똑같이 만든 다음에 연산한다.**
-![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/efc3ca80-3ee8-4db0-aaa1-6dd8ac266a65)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/08654169-430b-4428-a40e-cac679579393)
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/429b3d8b-a84f-419b-b1db-393017605624)
 
 
