@@ -84,8 +84,6 @@ W(hy)는 현재 시점의 은닉상태 h(t)에 대한 가중치이고 b(y)는 �
 
 `h(<-,t)=O(W(<-,hh)*h(t+1)+W(<-,xh)*x(t)+b(<-,h))`
 
-`y(t)=O(W(->,hy)*h(->,t)+W(<-,hy)*h(<-,t)+b(y))`
-or
 `y(t)=W(hy)[h(->,t),h(<-,t)]+b(y)`
 
 이 식들은 출력값과 은닉값을 표현한 것이다.
@@ -123,5 +121,66 @@ rnn=torch.nn.RNN(
     #양방향 순환 신경망
     
 ```
+
+```python
+import torch
+from torch import nn
+
+
+input_size = 128
+ouput_size = 256
+num_layers = 3
+bidirectional = True
+
+model = nn.RNN(
+    input_size=input_size,
+    hidden_size=ouput_size,
+    num_layers=num_layers,
+    nonlinearity="tanh",
+    batch_first=True,
+    bidirectional=bidirectional,
+)
+
+batch_size = 4
+sequence_len = 6
+
+inputs = torch.randn(batch_size, sequence_len, input_size)
+h_0 = torch.rand(num_layers * (int(bidirectional) + 1), batch_size, ouput_size)
+
+outputs, hidden = model(inputs, h_0)
+print(outputs.shape)
+print(hidden.shape)
+```
+
+출력값
+
+torch.Size([4, 6, 512])
+
+torch.Size([6, 4, 256])
+
+***
+batch_first가 True라면 입력을 
+(배치 크기, 시퀀스 길이(시점 수 입니다.), 입력 특성크기)로 해야한다.
+
+텐서가 왜 저렇게되는지 계산해 보자면 초기 은닉상태는(계층 수 * 양방향 여부+1, 배치 크기, 은닉 상태 크기)으로 계산된다. 최종 은닉상태은 초기 은닉상태랑 똑같다.
+
+출력값의 size는 (배치크기, 시퀀스 길이, (양방향여부+1)*은닉 상태 크기)가 된다.
+
+**참고로 hidden값의 shape는 batch_fist의 유무에 상관없이 항상(계층수(양방향 이면 두배), 배치 크기, 입력 특성 크기)이다. 따라서 헷갈리 수 있으므로 batch_first를 False로 두는 것도 나쁘지 않다.**
+
+**참고로 "은닉층의 shape와 입력층의 shape가 다른데 어떻게 연산을 하는거냐?" 라고 묻는다면 대답해주는게  인지상정 파이토치 내에서는 가중치를 이용해 차원을 똑같이 만든 다음에 연산한다.**
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/efc3ca80-3ee8-4db0-aaa1-6dd8ac266a65)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/429b3d8b-a84f-419b-b1db-393017605624)
+
+
+**이렇게 벡터곱 한 다음 안에 있는 값을 다 더하는 듯 하다. 물론 전치시킨다음 가중치와 곱한다음 또 전치시키면 저렇게 나온다.**
+
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/14f1ecbf-eb10-4adb-a96a-245031a458a4)
+
+위 내용의 함축적인 예시이다.
+
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/ff9acf86-d001-4c64-968e-7ae6c92493be)
+
+이것은 양방향 RNN 출력값이다. 위 수식처럼 두개의 출력값이 벡터를 이루고 있는 모습을 볼 수 있다.
 
 
