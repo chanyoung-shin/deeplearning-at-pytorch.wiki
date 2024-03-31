@@ -1,1 +1,1 @@
-[RNN](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/RNN%EC%9D%98-%EA%B0%9C%EB%85%90)
+[RNN][(https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/RNN%EC%9D%98-%EA%B0%9C%EB%85%90)](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/RNN,LSTM)
