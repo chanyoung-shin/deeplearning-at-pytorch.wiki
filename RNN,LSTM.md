@@ -169,18 +169,25 @@ batch_first가 True라면 입력을
 **참고로 hidden값의 shape는 batch_fist의 유무에 상관없이 항상(계층수(양방향 이면 두배), 배치 크기, 입력 특성 크기)이다. 따라서 헷갈리 수 있으므로 batch_first를 False로 두는 것도 나쁘지 않다.**
 
 **참고로 "은닉층의 shape와 입력층의 shape가 다른데 어떻게 연산을 하는거냐?" 라고 묻는다면 대답해주는게  인지상정 파이토치 내에서는 가중치를 이용해 차원을 똑같이 만든 다음에 연산한다.**
-![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/08654169-430b-4428-a40e-cac679579393)
-![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/429b3d8b-a84f-419b-b1db-393017605624)
 
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/bb1c2e8c-472f-4c09-9fa2-fe9754a92f2d)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/1fdc46bb-d780-4cc9-b150-735bd91f5ed2)
 
-**이렇게 벡터곱 한 다음 안에 있는 값을 다 더하는 듯 하다. 물론 전치시킨다음 가중치와 곱한다음 또 전치시키면 저렇게 나온다.**
+** 이렇게 입력과 은닉값을 전치시킨다음 가중치와 곱한다. 그런다음 전치시키면 저렇게 나온다. 출력값은 저 두값을 더한다음 활성화 함수를 통과 시켜주면 된다. 나는 이해하기 쉽게 입력값 출력값 가중치값을 모두 2로 설정하고 활성화 함수로는 RELU함수를 사용했다.**
 
-![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/14f1ecbf-eb10-4adb-a96a-245031a458a4)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/524bdc68-1141-4981-baf5-0c2a3250c1bd)
 
-위 내용의 함축적인 예시이다.
+출처:[link](https://wikidocs.net/22886)
+
+***
+위의 사진은 "가중치를 어떠한 기준으로 어떻게 shape를 선정하는가?"에 대한 수식이다. 여기서 d는 단어벡터의 크기, D(h)은닉 상태의 크기를 말한다. 참고로 b는 편향값이다.
 
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/ff9acf86-d001-4c64-968e-7ae6c92493be)
 
 이것은 양방향 RNN 출력값이다. 위 수식처럼 두개의 출력값이 벡터를 이루고 있는 모습을 볼 수 있다.
+
+# **LSTM**
+장단기 메모리(Long Short-Term Memory, LSTM)은 기존 순환 신경망이 갖고 있던 기억력 부족과 기울기 소실 문제를 해결한 모델이다.
+
 
 
