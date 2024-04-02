@@ -22,10 +22,11 @@ RNN은 **각 시점(Time step)** 의 데이터가 이전의 데이터와 독립�
 ******![](https://velog.velcdn.com/images%2Fyuns_u%2Fpost%2Fccbb28ea-fa08-4d23-804e-419e6f578e4b%2Fimage.png)******
  > 위 사진은 순환 신경망의 예시이다. 출처:[link](https://velog.io/@yuns_u/%EC%88%9C%ED%99%98-%EC%8B%A0%EA%B2%BD%EB%A7%9DRNN-Recurrent-Neural-Network)
 
-여기서 ht는 이렇게 계산된다.
+여기서 h(t)는 이렇게 계산된다.
 
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/e4a1ae97-03b3-47f1-a710-672e5f269ea8)
  출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:306
+
 O는 활성화 함수고 h(t-1)는 t-1시점의 은닉 상태, x(t)는 현시점의 입력값, W(hh)는 이전 시점의 은닉 상태 h(t-1)에 대한 가중치, W(xh)는 현재 시점 x(t)에 관한 가중치 이고 b(h)는 현재 시점의 은닉 상태 h(t)의 편향 값이다.
 ***
 
@@ -34,6 +35,7 @@ O는 활성화 함수고 h(t-1)는 t-1시점의 은닉 상태, x(t)는 현시점
 
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/4605494b-628d-4425-ad4f-edfbbf501103)
  > 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:307
+
 W(hy)는 현재 시점의 은닉상태 h(t)에 대한 가중치이고 b(y)는 출력값 y(t)에 관한 편향을 의미한다.
 ***
 
