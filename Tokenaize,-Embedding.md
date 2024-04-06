@@ -201,3 +201,33 @@ ex)
 > 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:278
 
 Word2Vec과 같은 밀집 표현은 단어를 고정된 크기의 실수 벡터로 표현하기 때문에 단어 사전의 크기가 커져도 벡터가 커지진 않는다. 또한 벡터의 대부분이 0이 아닌 실수로 이루어져있어 공간 낭비가 희소 표현에 비해 적다.
+
+이 Word2Vec은 밀집 표현을 위해 CBow와 Skip-gram을 사용한다. 
+
+### CBoW
+**CBoW(Continuous Bag of Words)** 란 주변에 있는 단어를 가지고 중심에 있는 단어를 예측하는 방법이다. **중심 단어(Center Word)** 는 예측해야할 단어 이고, 예측에 사용되는 단어는 **주변단어(Context Word)** 이다.
+
+중심 단어를 맞추기 위해 몇개의 주변 단어를 고려할지 범위를 정하는데, 이것이 윈도(Window)다.
+
+학습을 위해 Window를 이동해 가며 학습하는데, 이러한 방법을 **슬라이딩 윈도(Sliding Window)** 라 한다. CBoW는 슬라이딩 윈도를 사용하여 한 번의 학습으로 여러 개의 중심 단어와 그에 대한 주변 단어를 학습한다.
+
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/7295b8f9-272c-41a9-9b5b-f4b68da6a02d)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/c8ed486a-91a7-4175-9509-efb9798b10be)
+> 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:280
+
+이 사진들은 학습 데이터와 학습 과정을 표현한 것이다.
+
+CBoW 모델은 각 입력 단어를 원-핫 인코딩한 벡터값으로 입력 받는다. 입력 문장 안의 모든 단어의 임베딩 벡터를 평균 내어 중심 단어의 입베딩 벡터를 예측한다.
+
+입력 단어는 원-학 벡터로 표현되어 투사층(Projection Layer)에 입력된다. 투사층은 원-학 벡터의 인덱스에  해당하는 임베딩 벡터를 반환하는 순람표 구조이다.
+
+투사층을 통과하면 각 단어는 어떠한 크기의 입베딩 벡터로 변환된다. 세 단어의 임베딩 벡터가 입력되면 그 벡터의 평균 벡터를 가중치와 곱해서 나온 벡터로 중심 단어를 예측한다.
+
+### Skip-gram
+Skip-gram은 CBoW와 반대로 중심 단어를 입력받아 주변 단어를 예측하는 모델이다. 따라서 Skip-gram은 중심 단어를 기준으로 양쪽으로 윈도 크기 만큼의 단어 들을 주변 단어로 삼아 훈련 데이터 세트를 만든다.
+
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/ebde7d39-979e-4709-9119-30992e10f217)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/7a1d2e70-9985-4f59-9457-a2e52ba1358b)
+> 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:282
+
+위 사진은 Skip-gram의
