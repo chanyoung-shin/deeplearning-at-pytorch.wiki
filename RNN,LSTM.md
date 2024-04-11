@@ -277,6 +277,11 @@ LSTM은 이 두 문제를 해결하기 위해 장단기 메모리를 사용한�
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/db385e09-f390-4d66-bb98-8577656738c9)
 > 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:320
 ***
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/2d228cf3-9cfc-4987-933e-302d503dcd9c)
+> 출처:[link](https://velog.io/@dkdlwlswk/%EB%94%A5%EB%9F%AC%EB%8B%9D-%EC%88%9C%ED%99%98-%EC%8B%A0%EA%B2%BD%EB%A7%9D-LSTM)
+
+***
+
 
 출력게이트도 마찬가지로 아다마르 곱을 이용해 현재 시점의 은닉상태를 계산한다.
 
