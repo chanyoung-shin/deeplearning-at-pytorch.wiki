@@ -287,7 +287,7 @@ LSTM은 이 두 문제를 해결하기 위해 장단기 메모리를 사용한�
 
 ## 장단기 메모리 클래스(pytorch)
 ```python
-rnn=torch.nn.RNN(
+rnn=torch.nn.LSTM(
     input_size,
     #입력특성의 크기
     hidden_size,
