@@ -30,3 +30,85 @@ CNN는 주로 이미지 처리분야에서 널리 사용되는 인공신경망�
 
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/35aeb5ca-a27f-4557-9676-901209b21f16)
 > 출처:[link](https://velog.io/@cjkangme/TIL-%EB%B6%80%EC%8A%A4%ED%8A%B8%EC%BD%94%EC%8A%A4-Regularization-%EA%B0%95%EC%9D%98-%EC%A0%95%EB%A6%AC-douuqsk7)
+
+## 채널(Channeal)
+ 채널은 입력 데이터와 필터 간의 연산을 하는 것이다. 채널은 입력 데이터와 필터가 3차원으로 구성 되 있을 때 같은 위치의 값끼리 연산되게 한다. 이 채널의 개수가 많아질수록 학습할 수 있는 특징의 다양성이 증가해 표현력이 높아진다. 출력 채널이 많아질 수록 더 많은 종류의 특징을 학습해 복잡한 문제를 해결할 수 있게 된다. 하지만 출력 채널이 너무 많아져 버리면 학습 시간과 메모리 사용량이 증가하고 과대적합에 빠질 수 있다.
+
+## 팽창(Dilation)
+ 팽창은 합성곱 연산을 할 때 입력 데이터와 필터 사이에 간격을 두어 더 넓은 영역을 고려하게 하는 기법이다.
+
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/e5137435-d7f0-450e-9099-b2aab549a447)
+> 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:341
+
+ 팽창 기법은 필터의 크기를 키우지 않고도 입력 데이터의 넓은 영역을 고려할 수 있게 해 상대적으로 적은 파라미터로 깊고 복잡한 모델을 구성할 수 있다, 그러나 필터가 바라봐야 하는 입력 데이터의 범위가 커져 잘못 사용하면 오히려 계산량이 늘어날 수도 있고 팽창값이 너무 크면 인접한 픽셀값을 고려하지 못하므로 특징 추출 능력이 떨어질 수 있다.
+
+## 풀링(Pooling)
+ 풀링은 특징 맵의 크기를 줄이는 연산으로 일반적으로 합성곱 계층 다음에 적용된다. 풀링은 특징맵의 크기를 줄여 계산량을 감소시키고 정보를 압축한다.
+ 
+ 풀링은 크게 2가지 방식이 있는데 최댓값 풀링(Max Pooling)과 평균값 풀링(Average Pooling)이 있다
+
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/71e0b7c5-9e14-4e35-a8fb-3561d4d63e01)
+> 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:344
+
+## 완전 연결 계층(Fully Connected Layer)
+ 완전 연결 계층은 입력노드와 출력노드가 모두 연결된 계층을 말한다. 이 완전 연결 계층을 이용해 입력과 출력 간의 모든 관계를 학습할 수 있다 이 완전 연결 계층은 CNN에서 최종 출력을 결정하는 역할을 한다. 즉, 3차원의 텐서를 1차원의 배열 형태로 쭉 핀 다음 그것들을 완전 연결 계층을 이용해 최종 출력을 내보낸다. 
+
+## 파이토치에서 CNN
+
+### 합성곱 계층
+
+```python
+convolution = torch.nn.Conv2d(
+    in_channels,
+    #입력데이터의 채널수(흑백이면 1, RGB면 3)
+    out_channels,
+    #필터의 개수 또는 출력 채널 개수
+    kernel_size,
+    #필터의 크기
+    stride,
+    #스트라이더 크기 얼마나 필터를 이동시킬지
+    padding,
+    #패딩 크기
+    dilation=1,
+    #팽창 크가
+    groups=1,
+    #입력 채널과 출력 채널을 하나의 그룹으로 묶는것
+    bias,
+    #편향 설정
+    padding_mode,
+    #패딩 할때 어떤값으로 채워 넣을지 (일반적으로 0)
+
+```
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/c9c47c63-65ba-4bd5-b895-158a8667dae9)
+> 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:343
+
+### 풀링 클래스
+
+```python
+Pooling = torch.nn.MaxPool2d(
+    kernel_size,
+    #필터의 크기
+    stride,
+    #스트라이더 크기 얼마나 필터를 이동시킬지 (일반적으로 2)
+    padding,
+    #패딩 크기
+    dilation=1,
+    #팽창 크가
+    
+```
+
+```python
+Pooling = torch.nn.AvgPool2d(
+    kernel_size,
+    #필터의 크기
+    stride,
+    #스트라이더 크기 얼마나 필터를 이동시킬지 (일반적으로 2)
+    padding,
+    #패딩 크기
+    count_include_pad
+    #패딩 부분도 고려해서 평균을 고려할지 여부(True or False)
+    
+```
+
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/2d4d3be2-6d39-4370-8ef2-2ad81d187d29)
+> 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:346
