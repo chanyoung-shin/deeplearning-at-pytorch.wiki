@@ -12,6 +12,7 @@
  이런 문제를 해결하기 위해 잔차 학습을 도입했다. 잔차 학습은 입력과 모델 출력 사이의 차이만을 학습하게 하는 방법이다. 원래는 출력값을 정답값에 최적화하는 방향으로 학습을 진행했다. 하지만 이 방법은 계층이 깊어질수록 기울기 저하 문제로 출력값을 최적화하기 어려워진다. 그러나 잔차 학습을 통해 이전 계층에서 학습된 정보가 보존되고 새로운 정보를 추가할 수 있다. **즉  x(입력값)를 더하는 과정을 통해 최소 기울기 1이 보장되어 기울기가 소실되는 것을 막는다.**
 
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/71ca9899-ccaf-4428-a763-559196d721c2)
+출처: [link](https://towardsdatascience.com/residual-networks-in-computer-vision-ee118d3be68f)
 
 ## 잔차 연결(Residual Connection)
 
