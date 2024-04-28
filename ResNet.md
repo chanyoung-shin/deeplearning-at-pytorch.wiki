@@ -12,7 +12,7 @@
  이런 문제를 해결하기 위해 잔차 학습을 도입했다. 잔차 학습은 입력과 모델 출력 사이의 차이만을 학습하게 하는 방법이다. 원래는 출력값을 정답값에 최적화하는 방향으로 학습을 진행했다. 하지만 이 방법은 계층이 깊어질수록 기울기 저하 문제로 출력값을 최적화하기 어려워진다. 그러나 잔차 학습을 통해 이전 계층에서 학습된 정보가 보존되고 새로운 정보를 추가할 수 있다. **즉  x(입력값)를 더하는 과정을 통해 최소 기울기 1이 보장되어 기울기가 소실되는 것을 막는다.**
 
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/71ca9899-ccaf-4428-a763-559196d721c2)
-출처: [link](https://towardsdatascience.com/residual-networks-in-computer-vision-ee118d3be68f)
+출처: [link](https://arxiv.org/pdf/1603.05027)
 
 ## 잔차 연결(Residual Connection)
 
@@ -33,3 +33,19 @@
 > 출처:[link](https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf)
 
 이 표는 ResNet-18부터 ResNer-152개 까지의 구조를 나타낸 표이다.
+
+## Full pre-activation(ResNet 확장)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/79276f82-8a99-4580-8cd2-46ec5105ba3d)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/94db8192-951d-41c3-9888-ac7d9e740cdb)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/dcbce830-c420-4976-835a-b3c35a191ee4)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/f5877515-e201-42ba-885d-90ae1f5fc7c4)
+> 출처:[link](https://arxiv.org/pdf/1603.05027)
+
+첫 번째부터 세 번째 사진은 ResNet의 출력값의 식을 풀어 쓴것 이고 마지막 사진은 풀어 쓴 식에서 손실 함수의 기울기를 계산한 것이다. 이식을 통해 람다(modulating scalar)가 1이 아닐 시 층이 무한에 가까워질 때 0이나 무한으로 수렴, 발산 한다는 것을 알 수 있다. 
+
+이 결과를 통해 입력 그대로 출력값에 전달하는 것이 가장 좋은 성능을 낸다고 볼 수 있다.
+
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/233fd9b6-4170-417f-a01d-02c183fec604)
+> 출처:[link](https://arxiv.org/pdf/1603.05027)
+
+위 사진을 보면 활성화 함수와 배치 정규화가 앞에 있는 것이 가장 좋은 성능을 내는 것을 볼 수 있다. 기존 post-activation 구조는 가중치를 통과한 값이 음수일 때 ReLU를 통과하게 되면 0이 되어 버려 오차가 생긴다. 따라서 활성화 함수를 이전에 놓는 것이 더 성능이 좋다.  또한 정규화를 먼저 한후 weight를 통과하기 때문에 일반화 성능이 더 올라간다.
