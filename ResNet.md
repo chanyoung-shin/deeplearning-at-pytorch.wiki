@@ -15,7 +15,8 @@
 
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/dd84b318-71e7-4d8f-9e44-f2a42ecbd8e4)
 > 출처:[link](https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf)
- 잔차 연결은 입력값이 신경망 계층을 통과한 후 출력값에 더해지는 연결이다 기존 신경망은 층이 깊어질 수록 정보의 손실 가능성이 높아진다. 그러나 이렇게 출력값에 입력값을 더하면 정보의 손실이 줄어들어 더나은 성능을 얻을 수 있다.
+ 
+잔차 연결은 입력값이 신경망 계층을 통과한 후 출력값에 더해지는 연결이다 기존 신경망은 층이 깊어질 수록 정보의 손실 가능성이 높아진다. 그러나 이렇게 출력값에 입력값을 더하면 정보의 손실이 줄어들어 더나은 성능을 얻을 수 있다.
 
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/ae4539e8-f3fc-4c33-b76b-7f6fa549a39e)
 > 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:482
