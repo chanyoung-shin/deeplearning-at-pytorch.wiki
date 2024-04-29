@@ -34,7 +34,7 @@
 
 이 표는 ResNet-18부터 ResNer-152개 까지의 구조를 나타낸 표이다.
 
-## Full pre-activation(ResNet 확장)
+## Full pre-activation와 잔차학습 스케일링(ResNet 확장)
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/79276f82-8a99-4580-8cd2-46ec5105ba3d)
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/94db8192-951d-41c3-9888-ac7d9e740cdb)
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/dcbce830-c420-4976-835a-b3c35a191ee4)
