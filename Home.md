@@ -2,6 +2,8 @@
 
 [AlexNet](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/AlexNet)
 
+[VGG-16](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/VGG)
+
 [ResNet](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/ResNet)
 
 [RNN](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/RNN,LSTM)
