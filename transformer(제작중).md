@@ -48,7 +48,7 @@
  쿼리 벡터는 현재 시점(sequence)에서 참조하고자 하는 정보의 위치를 담고 있는 벡터이다. 인코더의 각 sequence마다 생성된다. 즉, 내적을 이용하여 키 벡터들이 쿼리 벡터와  얼마나 유사한지 체크할 때 사용된다.
 
 #### 2.key 벡터
- 키 벡터는 쿼리 벡터와 비교되는 벡터로 쿼리 벡터를 제외한 입력 시퀀스에서 탐색 하는 벡터이다, 키벡터는 각 시퀀스에서 생성된다.
+ 키 벡터는 쿼리 벡터와 비교되는 벡터로 쿼리 벡터를 제외한 입력 시퀀스에서 탐색 하는 벡터이다, 키 벡터는 각 시퀀스에서 생성된다.
 
 #### 3.Value 벡터
  값 벡터는 쿼리 벡터와 키벡터로 생성된 어텐션 스코어는 값 벡터를 얼마나 반영할지 결정하는 가중치 역할을 한다.
@@ -58,7 +58,13 @@
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/6c6f74fd-c009-4789-94cb-4d66648dbed4)
 > 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:365
 
-이 식은 쿼리, 키, 값 벡터를 내적헤 어텐션 스코어를 구하고 루트d로 나눠 보정된 스코어값을 구하는 식이다. 루트 d로 나누는 이유는 벡터 차원이 커질때 스코어값이 같이 커져 모델 학습이 잘 안되는 문제를 완화하기위해 나눈다.(기존 차원을 헤드의 개수로 나눈 k벡터의 차원)
+이 식은 쿼리, 키, 값 벡터를 내적헤 어텐션 스코어를 구하고 루트d로 나눠 보정된 스코어값을 구하는 식이다. 루트 d로 나누는 이유는 벡터 차원이 커질 때 스코어값이 같이 커져 모델 학습이 잘 안되는 문제를 완화하기위해 나눈다.(값이 커지면 소프트 멕스 함수에서의 기울기가 작아지기 때문)(기존 차원을 헤드의 개수로 나눈 k벡터의 차원)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/27b62ae8-6dae-4922-9ee3-cb498b15a61b)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/37969739-c814-411a-a7c4-b3018492dcc9)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/bfba8c6e-915d-4332-b629-27346154d3ed)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/e3bb16bd-11ea-4e2a-992e-60eaeebe696d)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/1926f47f-20d1-4d7b-b739-6b353bf6d5fd)
+> 출처:[link](https://velog.io/@hjk1996/Cross-Entropy%EC%99%80-Softmax%EC%9D%98-%EB%AF%B8%EB%B6%84)
 
 멀티헤드(muti-head)는 이러한 과정을 여러번 수행해 여러 개의 헤드를 만든다. 각각의 헤드가 독립적으로 어텐션을 수행하고 수행된 결과를 합친다. 즉 배치마다 k개의 [S,d/k]의 텐서가 만들어지고 나중에 이 텐서를 병합해 다시 [S,d]의 텐서가 된다. 덧셈 & 정규화는 멀티 헤드 어텐션을 통과하기 이전의 값을 출력값에 더함으로써 학습시 발생하는 기울기 소실을 완화한다. 이후 순방향 신경망에서는 두가지 방법이 있다. 첫 번째는 선형 계층과 RELU로 이루어진 인공 신경망을 통과하는 방법이고 두 번째는 1차원 합성곱 신경망을 통과하는 방법이다. 이 과정 이후에도 덧셈 & 정규화 과정이 이뤄진다. 여기서 출력되는 벡터는 디코더에서 활용된다.
 
