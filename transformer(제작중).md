@@ -66,6 +66,10 @@
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/1926f47f-20d1-4d7b-b739-6b353bf6d5fd)
 > 출처:[link](https://velog.io/@hjk1996/Cross-Entropy%EC%99%80-Softmax%EC%9D%98-%EB%AF%B8%EB%B6%84)
 
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/eb7cbebe-7fa0-4afa-8533-7719643e5f4f)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/46181a52-08f0-4894-8b81-60aff8f5aab6)
+
+
 멀티헤드(muti-head)는 이러한 과정을 여러번 수행해 여러 개의 헤드를 만든다. 각각의 헤드가 독립적으로 어텐션을 수행하고 수행된 결과를 합친다. 즉 배치마다 k개의 [S,d/k]의 텐서가 만들어지고 나중에 이 텐서를 병합해 다시 [S,d]의 텐서가 된다. 덧셈 & 정규화는 멀티 헤드 어텐션을 통과하기 이전의 값을 출력값에 더함으로써 학습시 발생하는 기울기 소실을 완화한다. 이후 순방향 신경망에서는 두가지 방법이 있다. 첫 번째는 선형 계층과 RELU로 이루어진 인공 신경망을 통과하는 방법이고 두 번째는 1차원 합성곱 신경망을 통과하는 방법이다. 이 과정 이후에도 덧셈 & 정규화 과정이 이뤄진다. 여기서 출력되는 벡터는 디코더에서 활용된다.
 
 ### 3.트랜스포머의 디코더
