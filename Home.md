@@ -10,7 +10,7 @@
 
 [LSTM](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/RNN,LSTM#lstm)
 
-[transformer](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/transformer(%EC%A0%9C%EC%9E%91%EC%A4%91))
+[transformer](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/transformer)
 
 [Tokenaize, Embedding](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/Tokenaize,-Embedding)
 
