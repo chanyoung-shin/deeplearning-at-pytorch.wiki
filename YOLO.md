@@ -26,5 +26,5 @@ PR Curve는 confidence level(신뢰도,여기선 IoU가 된다.)값의 변화에
 
 ## 과정
 1.먼저 입력 이미지를 448*448의 형태로 고정하고 입력 이미지를 N*N의 grid cell로 나눔(논문에서 7*7)   
-2.grid cell은 먼저 grid cell 안에 object가 있을 확률을 예측한다. 또한 각 grid cell은 B개의 bounding box를 예측한다.(x,y,w,h,confidence x y는 중심좌표,w h는 너비와 높이) bounding box안에는 confidence라는 것이 있는데. confidence는 Object가 있을 확률과 실제 데이터와 예측된 바운딩박스의 IOU를 곱한것이다. 이것은 손실함수에서 사용한다. 학습이 아닐 시에는 P(object)×max(P(class∣object))로 계산한다.
+2.grid cell은 먼저 grid cell 안에 object가 있을 확률을 예측한다. 또한 각 grid cell은 B개의 bounding box를 예측한다.(x,y,w,h,confidence x y는 중심좌표,w h는 너비와 높이) bounding box안에는 confidence라는 것이 있는데. confidence는 Object가 있을 확률과 실제 데이터와 예측된 바운딩박스의 IOU를 곱한것이다. 이것은 손실함수에서 사용한다. 학습이 아닐 시에는 P(object)×max(P(class∣object))로 계산한다.  
 3. 각 grid cell의 class 확률을 예측한다.
