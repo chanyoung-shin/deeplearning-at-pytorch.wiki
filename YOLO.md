@@ -1,4 +1,4 @@
-# mAP(mean Average Precision)
+# 1.mAP(mean Average Precision)
  먼저 YOLO같은 객체인식 모델을 알아보기 전에 객체인식 모델의 성능평가 기준이 되는 mAP에 대해서 알아야한다.
 ## Precision, Recall
  Precision:실제 양성 데이터에서 모델이 맞춘 데이터의 비율이다.  
@@ -20,11 +20,19 @@ PR Curve는 confidence level(신뢰도,여기선 IoU가 된다.)값의 변화에
 ![cloud factory](https://wiki.cloudfactory.com/media/pages/docs/mp-wiki/metrics/precision-recall-curve-and-auc-pr/6a33324886-1684131968/precision-recall-score-example.webp)  
 이 PR Curve의 영역이 바로 AP이다. 클래스마다의 AP를 구하고 이것의 평균이 바로 mAP이다.
 
-# YOLOv1
+# 2.YOLOv1
 ## abstract
 기존의 객체인식 알고리즘과는 다르게 한번의 입력만으로 전체이미지에서 객체의 바운딩 박스와 인식된 객체의 클래스를 예측하는 알고리즘이다. 따라서 처리속도가 매우 빠르다. 기본 모델은 초당 45번 이미지를 실시간으로 처리하고 더 작은 Fast YOLO는 초당 155 프레임의 속도로 처리한다.
 
-## 과정
+## 입츨력 과정
 1.먼저 입력 이미지를 448*448의 형태로 고정하고 입력 이미지를 N*N의 grid cell로 나눔(논문에서 7*7)   
-2.grid cell은 먼저 grid cell 안에 object가 있을 확률을 예측한다. 또한 각 grid cell은 B개의 bounding box를 예측한다.(x,y,w,h,confidence x y는 중심좌표,w h는 너비와 높이) bounding box안에는 confidence라는 것이 있는데. 이것은 P(object)와 IOU(실제 데이터와 예측 데이터 간)이다.  
-3. 각 grid cell의 class 확률을 예측한다. 즉P(class∣object)를 계산한다.
+2.grid cell은 먼저 grid cell의 안에 object의 중심 있을 확률을 예측한다. 또한 각 grid cell은 B개의 bounding box를 예측한다.(x,y,w,h,confidence 그리드셀의 좌표를 0과 1사이로 normalization 했을 때 바운딩 박스의 중심좌표 x  w h는 normalization 한 전체이미지 대비 너비와 높이) bounding box안에는 confidence라는 것이 있는데. 이것은 P(object)와 IOU(실제 데이터와 예측 데이터 간)를 곱한 이다. 학습시 각 셀마다 생성된 bounding박스에서 confidence가 가장 큰 bounding box를 이용한다. 
+3. 각 grid cell의 class 확률을 예측한다. 즉P(class∣object)를 계산한다. 테스트 시에는 이것과 confidece를 곱하여 confidence score을 구한다고 한다. 테스트에서 이것까지 곱하는 이유 객체의 존재, 위치의 정확성, 그리고 클래스의 정확성을 모두 고려한 종합적인 예측 성능을 구하기 위함이다.
+4.최종 출력은 N*N*(B*5+C)가 된다. B는 grid cell당 예측한 bounding box의 갯수 이고 5는 x,y,w,h와 confidece C는 각 클래스별 확률을 의미한다. 즉 논문처럼 7*7의 그리드 셀로 나누고 각셀마자 2개의 바운딩 박스를 생성하고 20개의 클래스가 있다면 출력은 7*7*30의 텐서가 된다.
+
+## yolo architecture
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/c8eb8d3d-4a7d-4dd6-acf1-6387b2b25498)  
+YOLO의 아키텍쳐는 24개의 convolution layer와 2개의 full connected layer로 이루어져 있다. 1*1 convolution layer을 사용하여 연산량을 줄였다. 또한 학습은 두 가지의 과정으로 나뉜다. 먼저 imageNet을 사용하여 분류 작업에 집중하여 (20개의 convolution layer와 뒤따르는 full connected layer) 사전 학습시켰다. 이 pretrain model에 4개의 convolution layer와 2개의 full connected layer을 덧붙여 성능을 향상 시켰다. 그리고 탐지성능을 높이기 위헤 224*224에서 448*448의 해상도를 높였다고 한다.
+
+## loss function
+
