@@ -47,4 +47,5 @@ YOLO의 손실함수는 3가지 부분으로 나뉜다.
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/74b8e6c7-56da-4747-9048-db8c37e9d5e0)  
 > [ yolo paper](https://arxiv.org/pdf/1506.02640)  
 상자안에 객체가 있다고 판단했을 때의 손실 함수 부분이다. 
-![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/761bc6f1-01c6-446d-b9a9-77ecf3f25497)는 i번째 셀의 j번째 confidence score이다.
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/761bc6f1-01c6-446d-b9a9-77ecf3f25497)  
+이것은 i번째 셀의 j번째 confidence score이다.
