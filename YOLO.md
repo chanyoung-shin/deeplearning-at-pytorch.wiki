@@ -38,4 +38,8 @@ PR Curve는 confidence level(신뢰도,여기선 IoU가 된다.)값의 변화에
 YOLO의 아키텍쳐는 24개의 convolution layer와 2개의 full connected layer로 이루어져 있다. 1x1 convolution layer을 사용하여 연산량을 줄였다. 또한 학습은 두 가지의 과정으로 나뉜다. 먼저 imageNet을 사용하여 분류 작업에 집중하여 (20개의 convolution layer와 뒤따르는 full connected layer) 사전 학습시켰다. 이 pretrain model에 4개의 convolution layer와 2개의 full connected layer을 덧붙여 성능을 향상 시켰다. 그리고 탐지성능을 높이기 위헤 224x224에서 448x448의 해상도를 높였다고 한다.
 
 ## loss function
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/432e61b3-3d3a-4239-93dd-b4bd223e5fa4)  
+> [ yolo paper](https://arxiv.org/pdf/1506.02640)  
+YOLO의 손실함수는 3가지 부분으로 나뉜다.
 
+### Confidence Loss
