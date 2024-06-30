@@ -24,7 +24,7 @@ PR Curve는 confidence level(신뢰도,여기선 IoU가 된다.)값의 변화에
 ## abstract
 기존의 객체인식 알고리즘과는 다르게 한번의 입력만으로 전체이미지에서 객체의 바운딩 박스와 인식된 객체의 클래스를 예측하는 알고리즘이다. 따라서 처리속도가 매우 빠르다. 기본 모델은 초당 45번 이미지를 실시간으로 처리하고 더 작은 Fast YOLO는 초당 155 프레임의 속도로 처리한다.
 
-## 입츨력 과정
+## 입출력 과정
 1.먼저 입력 이미지를 448x448의 형태로 고정하고 입력 이미지를 NxN의 grid cell로 나눔(논문에서 7x7)   
 
 2.grid cell은 먼저 grid cell의 안에 object의 중심 있을 확률을 예측한다. 또한 각 grid cell은 B개의 bounding box를 예측한다.(x,y,w,h,confidence 그리드셀의 좌표를 0과 1사이로 normalization 했을 때 바운딩 박스의 중심좌표 x , w h는 normalization 한 전체이미지 대비 너비와 높이) bounding box안에는 confidence라는 것이 있는데. 이것은 P(object)와 IOU(실제 데이터와 예측 데이터 간)를 곱한 이다. 학습시 각 셀마다 생성된 bounding박스에서 confidence가 가장 큰 bounding box를 이용한다.  
@@ -46,4 +46,5 @@ YOLO의 손실함수는 3가지 부분으로 나뉜다.
  Confidence Loss는 모델이 객체를 더 정확하게 검출할 수 있게한다. 이 것은 상에서 물체가 감지될 때하고 감지되지 않을 때로 나눠진다.  
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/74b8e6c7-56da-4747-9048-db8c37e9d5e0)  
 > [ yolo paper](https://arxiv.org/pdf/1506.02640)  
-상자안에 객체가 있다고 판단했을 때의 손실 함수 부분이다.
+상자안에 객체가 있다고 판단했을 때의 손실 함수 부분이다. 
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/761bc6f1-01c6-446d-b9a9-77ecf3f25497)는 i번째 셀의 j번째 confidence score이다.
