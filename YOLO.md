@@ -46,5 +46,6 @@ YOLO의 손실함수는 3가지 부분으로 나뉜다.
  Confidence Loss는 모델이 객체를 더 정확하게 검출할 수 있게한다. 이 것은 상에서 물체가 감지될 때하고 감지되지 않을 때로 나눠진다.  
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/74b8e6c7-56da-4747-9048-db8c37e9d5e0)  
 > [ yolo paper](https://arxiv.org/pdf/1506.02640)  
+
 상자안에 객체가 있다고 판단했을 때의 손실 함수 부분이다.  
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/761bc6f1-01c6-446d-b9a9-77ecf3f25497) 이것은 i번째 셀의 j번째 confidence score이다.
