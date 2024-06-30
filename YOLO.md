@@ -29,7 +29,7 @@ PR Curve는 confidence level(신뢰도,여기선 IoU가 된다.)값의 변화에
 
 2.grid cell은 먼저 grid cell의 안에 object의 중심 있을 확률을 예측한다. 또한 각 grid cell은 B개의 bounding box를 예측한다.(x,y,w,h,confidence 그리드셀의 좌표를 0과 1사이로 normalization 했을 때 바운딩 박스의 중심좌표 x , w h는 normalization 한 전체이미지 대비 너비와 높이) bounding box안에는 confidence라는 것이 있는데. 이것은 P(object)와 IOU(실제 데이터와 예측 데이터 간)를 곱한 이다. 학습시 각 셀마다 생성된 bounding박스에서 confidence가 가장 큰 bounding box를 이용한다.  
 
-3. 각 grid cell의 class 확률을 예측한다. 즉P(class∣object)를 계산한다. 테스트 시에는 이것과 confidece를 곱하여 confidence score을 구한다고 한다. 테스트에서 이것까지 곱하는 이유 객체의 존재, 위치의 정확성, 그리고 클래스의 정확성을 모두 고려한 종합적인 예측 성능을 구하기 위함이다.  
+3. 각 grid cell의 class 확률을 예측한다. 즉P(class∣object)를 계산한다. 테스트 시에는 이것과 P(object)와 IOU(실제 데이터와 예측 데이터 간)를 곱하여 confidence score을 구한다고 한다. 테스트에서 이것까지 곱하는 이유 객체의 존재, 위치의 정확성, 그리고 클래스의 정확성을 모두 고려한 종합적인 예측 성능을 구하기 위함이다.  
 
 4.최종 출력은 NxNx(Bx5+C)가 된다. B는 grid cell당 예측한 bounding box의 갯수 이고 5는 x,y,w,h와 confidece C는 각 클래스별 확률을 의미한다. 즉 논문처럼 7x7의 그리드 셀로 나누고 각 셀마다 2개의 바운딩 박스를 생성하고 20개의 클래스가 있다면 출력은 7x7x30의 텐서가 된다.
 
@@ -43,3 +43,7 @@ YOLO의 아키텍쳐는 24개의 convolution layer와 2개의 full connected lay
 YOLO의 손실함수는 3가지 부분으로 나뉜다.
 
 ### Confidence Loss
+ Confidence Loss는 모델이 객체를 더 정확하게 검출할 수 있게한다. 이 것은 상에서 물체가 감지될 때하고 감지되지 않을 때로 나눠진다.  
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/74b8e6c7-56da-4747-9048-db8c37e9d5e0)  
+> [ yolo paper](https://arxiv.org/pdf/1506.02640)  
+상자안에 객체가 있다고 판단했을 때의 손실 함수 부분이다.
