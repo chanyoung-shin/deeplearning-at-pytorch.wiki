@@ -48,4 +48,4 @@ YOLO의 손실함수는 3가지 부분으로 나뉜다.
 > [ yolo paper](https://arxiv.org/pdf/1506.02640)  
 
 상자안에 객체가 있다고 판단했을 때의 손실 함수 부분이다.  
-![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/761bc6f1-01c6-446d-b9a9-77ecf3f25497) 이것은 i번째 셀의 j번째 confidence score이다.
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/761bc6f1-01c6-446d-b9a9-77ecf3f25497) 이것은 i번째 셀의 j번째 confidence score이다. 1obj는 셀안에 객체가 있을 경우 1이고 아니면 0이다.
