@@ -54,4 +54,4 @@ Regression Loss는 바운딩 박스의 x,y,w,h에 대한 loss이다. 실제 좌�
 > [ yolo paper](https://arxiv.org/pdf/1506.02640)  
 
 상자안에 객체가 있다고 판단했을 때의 손실 함수 부분이다.  
-![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/761bc6f1-01c6-446d-b9a9-77ecf3f25497) 이것은 i번째 셀의 j번째 confidence score이다. 
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/761bc6f1-01c6-446d-b9a9-77ecf3f25497) 이것은 i번째 셀의 j번째 ground truth confidence score이다. 
