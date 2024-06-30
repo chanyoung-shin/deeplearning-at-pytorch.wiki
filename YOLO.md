@@ -27,7 +27,7 @@ PR Curve는 confidence level(신뢰도,여기선 IoU가 된다.)값의 변화에
 ## 입출력 과정
 1.먼저 입력 이미지를 448x448의 형태로 고정하고 입력 이미지를 NxN의 grid cell로 나눔(논문에서 7x7)   
 
-2.grid cell은 먼저 grid cell의 안에 object의 중심 있을 확률을 예측한다. 또한 각 grid cell은 B개의 bounding box를 예측한다.(x,y,w,h,confidence 그리드셀의 좌표를 0과 1사이로 normalization 했을 때 바운딩 박스의 중심좌표 x , w h는 normalization 한 전체이미지 대비 너비와 높이) bounding box안에는 confidence라는 것이 있는데. 이것은 P(object)와 IOU(실제 데이터와 예측 데이터 간)를 곱한 이다. 학습시 각 셀마다 생성된 bounding박스에서 confidence가 가장 큰 bounding box를 이용한다.  
+2.grid cell은 먼저 grid cell의 안에 object의 중심 있을 확률을 예측한다. 또한 각 grid cell은 B개의 bounding box를 예측한다.(x,y,w,h,confidence 그리드셀의 좌표를 0과 1사이로 normalization-정규화 했을 때 bounding box의 중심좌표 x , w h는 normalization 한 전체이미지 대비 너비와 높이) bounding box안에는 confidence라는 것이 있는데. 이것은 P(object)(그리드셀 안에 객체의 중심이 있을 확률)(와 IOU(실제 데이터와 예측 데이터 간)를 곱한 이다. 학습시 각 셀마다 생성된 bounding박스에서 confidence가 가장 큰 bounding box를 이용한다.  
 
 3. 각 grid cell의 class 확률을 예측한다. 즉P(class∣object)를 계산한다. 테스트 시에는 이것과 P(object)와 IOU(실제 데이터와 예측 데이터 간)를 곱하여 confidence score을 구한다고 한다. 테스트에서 이것까지 곱하는 이유 객체의 존재, 위치의 정확성, 그리고 클래스의 정확성을 모두 고려한 종합적인 예측 성능을 구하기 위함이다.  
 
@@ -42,10 +42,16 @@ YOLO의 아키텍쳐는 24개의 convolution layer와 2개의 full connected lay
 > [ yolo paper](https://arxiv.org/pdf/1506.02640)  
 YOLO의 손실함수는 3가지 부분으로 나뉜다.
 
+### Regression Loss
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/70debaa3-c732-44b1-a386-42415459ad3c)  
+Regression Loss는 바운딩 박스의 x,y,w,h에 대한 loss이다. 실제 좌표 또는 너비와 비슷하면 비슷할수록 값이 작다.  
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/c045d021-48bc-40da-bf8d-a5ea0ad7417b)  
+이것은 i번째의 셀에서 j번 째의 바운딩 박스의 responsible을 나타낸다. 즉 안에 객체가 있다고 판단되면 1 아니면 0
+
 ### Confidence Loss
  Confidence Loss는 모델이 객체를 더 정확하게 검출할 수 있게한다. 이 것은 상에서 물체가 감지될 때하고 감지되지 않을 때로 나눠진다.  
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/74b8e6c7-56da-4747-9048-db8c37e9d5e0)  
 > [ yolo paper](https://arxiv.org/pdf/1506.02640)  
 
 상자안에 객체가 있다고 판단했을 때의 손실 함수 부분이다.  
-![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/761bc6f1-01c6-446d-b9a9-77ecf3f25497) 이것은 i번째 셀의 j번째 confidence score이다. 1obj는 셀안에 객체가 있을 경우 1이고 아니면 0이다.
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/761bc6f1-01c6-446d-b9a9-77ecf3f25497) 이것은 i번째 셀의 j번째 confidence score이다. 
