@@ -44,14 +44,24 @@ YOLO의 손실함수는 3가지 부분으로 나뉜다.
 
 ### Regression Loss
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/70debaa3-c732-44b1-a386-42415459ad3c)  
-Regression Loss는 바운딩 박스의 x,y,w,h에 대한 loss이다. 실제 좌표 또는 너비와 비슷하면 비슷할수록 값이 작다.  
+Regression Loss는 바운딩 박스의 x,y,w,h에 대한 loss이다. 실제 좌표 또는 너비와 비슷하면 비슷할수록 값이 작다. 그러나 이 식으로 보연 w와 h부분에 루트가 씌워져 있다. 이 루트를 취 것은 object의 크기의 절대적인 값이 큰 경우 절대적인 오류도 커지기 때문에 손실에 왜곡에 생기는 것을 줄이기 위해 루트를 취한 것이다. 
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/c045d021-48bc-40da-bf8d-a5ea0ad7417b)  
-이것은 i번째의 셀에서 j번 째의 바운딩 박스의 responsible을 나타낸다. 즉 안에 객체가 있다고 판단되면 1 아니면 0
+이것은 i번째의 셀에서 j번 째의 바운딩 박스의 responsible을 나타낸다. 즉 안에 객체가 있다고 판단되면 1 아니면 0의 값을 가진다.  
+
 
 ### Confidence Loss
  Confidence Loss는 모델이 객체를 더 정확하게 검출할 수 있게한다. 이 것은 상에서 물체가 감지될 때하고 감지되지 않을 때로 나눠진다.  
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/74b8e6c7-56da-4747-9048-db8c37e9d5e0)  
 > [ yolo paper](https://arxiv.org/pdf/1506.02640)  
 
-상자안에 객체가 있다고 판단했을 때의 손실 함수 부분이다.  
-![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/761bc6f1-01c6-446d-b9a9-77ecf3f25497) 이것은 i번째 셀의 j번째 ground truth confidence score이다. 
+상자 안에 객체가 있다고 판단했을 때의 손실 함수 부분이다.  
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/761bc6f1-01c6-446d-b9a9-77ecf3f25497) 이것은 i번째 셀의 j번째 ground truth confidence score이다.  앞의 Ci는 모델이 예측한 confidence score다.  
+
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/680530f4-64d3-4c10-8981-2c1e01371f51)
+상자 안에 객체가 없다고 판단했을 때의 손실 함수 부분 이다.  
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/7845767b-ff83-47e9-87f4-0fcc16679f15) 이것은 i번째의 셀에서 j번 째의 바운딩 박스의 not responsible을 나타낸다. 즉 안에 객체가 없다고 판단되면 1 아니면 0의 값을 가진다.  
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/5f449bae-5419-428f-997d-aa3bde9dcad6)
+
+
+
+
