@@ -51,8 +51,7 @@ YOLO의 손실함수는 3가지 부분으로 나뉜다.
 ### Regression Loss
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/70debaa3-c732-44b1-a386-42415459ad3c)  
 Regression Loss는 바운딩 박스의 x,y,w,h에 대한 loss이다. 실제 좌표 또는 너비와 비슷하면 비슷할수록 값이 작다. 그러나 이 식으로 보연 w와 h부분에 루트가 씌워져 있다. 이 루트를 취 것은 object의 크기의 절대적인 값이 큰 경우 절대적인 오류도 커지기 때문에 손실에 왜곡에 생기는 것을 줄이기 위해 루트를 취한 것이다. 
-![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/c045d021-48bc-40da-bf8d-a5ea0ad7417b)  
-이것은 i번째의 셀에서 j번 째의 바운딩 박스의 responsible을 나타낸다. 즉 안에 객체가 있다고 판단되면 1 아니면 0의 값을 가진다.  
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/c045d021-48bc-40da-bf8d-a5ea0ad7417b)-이것은 i번째의 셀에서 j번 째의 바운딩 박스의 responsible을 나타낸다. 즉 안에 객체가 있다고 판단되면 1 아니면 0의 값을 가진다.  
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/ebd6c2d5-7dc5-4d03-90a0-3f0c72fa0114)-이것은 bounding box의 Loss를 늘리기 위한 것으로 기본값은 5이다.
 
 
