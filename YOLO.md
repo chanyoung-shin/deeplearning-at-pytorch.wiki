@@ -53,7 +53,7 @@ Regression Loss는 바운딩 박스의 x,y,w,h에 대한 loss이다. 실제 좌�
 
 ### Confidence Loss
  Confidence Loss는 모델이 객체를 더 정확하게 검출할 수 있게한다. 이 것은 상에서 물체가 감지될 때하고 감지되지 않을 때로 나눠진다.  
-![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/74b8e6c7-56da-4747-9048-db8c37e9d5e0)  
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/ad3bd0ce-6340-43e1-b470-0e476db5bf56)  
 > [ yolo paper](https://arxiv.org/pdf/1506.02640)  
 
 상자 안에 객체가 있다고 판단했을 때의 손실 함수 부분이다.  
