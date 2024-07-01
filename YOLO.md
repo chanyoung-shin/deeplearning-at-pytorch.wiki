@@ -31,7 +31,13 @@ PR Curve는 confidence level(신뢰도,여기선 IoU가 된다.)값의 변화에
 
 3. 각 grid cell의 class 확률을 예측한다. 즉P(class∣object)를 계산한다. 테스트 시에는 이것과 P(object)와 IOU(실제 데이터와 예측 데이터 간)를 곱하여 confidence score을 구한다고 한다. 테스트에서 이것까지 곱하는 이유 객체의 존재, 위치의 정확성, 그리고 클래스의 정확성을 모두 고려한 종합적인 예측 성능을 구하기 위함이다.  
 
-4.최종 출력은 NxNx(Bx5+C)가 된다. B는 grid cell당 예측한 bounding box의 갯수 이고 5는 x,y,w,h와 confidece C는 각 클래스별 확률을 의미한다. 즉 논문처럼 7x7의 그리드 셀로 나누고 각 셀마다 2개의 바운딩 박스를 생성하고 20개의 클래스가 있다면 출력은 7x7x30의 텐서가 된다.
+4.최종 출력은 NxNx(Bx5+C)가 된다. B는 grid cell당 예측한 bounding box의 갯수 이고 5는 x,y,w,h와 confidece C는 각 클래스별 확률을 의미한다. 즉 논문처럼 7x7의 그리드 셀로 나누고 각 셀마다 2개의 바운딩 박스를 생성하고 20개의 클래스가 있다면 출력은 7x7x30의 텐서가 된다.  
+
+### YOLO Non-Max Suppression
+YOLO는 여러 개의 바운딩 박스를 생성하기 때문에 바운딩 박스를 걸러주는 작업이 필요하다. 이 작업을 Non-Max Suppression(NMS)라 하며 다음과 같다.   
+1.Cell 마다 confidence값이 C<0.6(0.6 미만)인 bounding box는 버린다.  
+2.남아있는 C중 가장 큰것을 선택한다. 이후 이 것과 다른 박스의 IOU>0.5인 겹치는 박스는 버린다.  
+3.이 과정을 반복한다.  
 
 ## yolo architecture
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/c8eb8d3d-4a7d-4dd6-acf1-6387b2b25498)  
