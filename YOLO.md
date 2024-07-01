@@ -47,7 +47,7 @@ YOLO의 손실함수는 3가지 부분으로 나뉜다.
 Regression Loss는 바운딩 박스의 x,y,w,h에 대한 loss이다. 실제 좌표 또는 너비와 비슷하면 비슷할수록 값이 작다. 그러나 이 식으로 보연 w와 h부분에 루트가 씌워져 있다. 이 루트를 취 것은 object의 크기의 절대적인 값이 큰 경우 절대적인 오류도 커지기 때문에 손실에 왜곡에 생기는 것을 줄이기 위해 루트를 취한 것이다. 
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/c045d021-48bc-40da-bf8d-a5ea0ad7417b)  
 이것은 i번째의 셀에서 j번 째의 바운딩 박스의 responsible을 나타낸다. 즉 안에 객체가 있다고 판단되면 1 아니면 0의 값을 가진다.  
-![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/ebd6c2d5-7dc5-4d03-90a0-3f0c72fa0114)
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/ebd6c2d5-7dc5-4d03-90a0-3f0c72fa0114)-이것은 bounding box의 Loss를 늘리기 위한 것으로 기본값은 5이다.
 
 
 
@@ -62,12 +62,14 @@ Regression Loss는 바운딩 박스의 x,y,w,h에 대한 loss이다. 실제 좌�
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/680530f4-64d3-4c10-8981-2c1e01371f51)
 상자 안에 객체가 없다고 판단했을 때의 손실 함수 부분 이다.  
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/7845767b-ff83-47e9-87f4-0fcc16679f15) 이것은 i번째의 셀에서 j번 째의 바운딩 박스의 not responsible을 나타낸다. 즉 안에 객체가 없다고 판단되면 1 아니면 0의 값을 가진다.  
-![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/5f449bae-5419-428f-997d-aa3bde9dcad6) non-object loss에는 가중치 0.5를 곱해준다. 이것을 곱해주는 이유는 일반적으로 실제 이미지에서 객체가 아닌 부분이 더 많기 때문이다. 즉, 객체와 객체가 없는 부분의 불균형을 해소해주기 위해 가중치를 곱한다.
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/5f449bae-5419-428f-997d-aa3bde9dcad6) non-object loss에는 가중치 0.5를 곱해준다.
 
 ## Classification Loss
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/61fdcf79-2b88-4f7d-bdbc-846ae34e93d8)  
-클래스별 확률 값에 대한 오차 제곱이다.
+클래스 별 확률 값에 대한 오차 제곱이다.
 
+## 5와 0,5를 곱해주는 이유
+우선 YOLO의 loss는 Regression Loss과 Confidence Loss가 합쳐진 형태다. 많은 grid cell이 객체를 포함하지 않을 때 Confidence score가 0으로 수렴하게 된다. 그러면 이것이 cell의 gradient를 지배하게 되어 오류가 발생하여 모델이 불안정해져 학습시 최적점에 제대로 도달하지 못하게 된다. 이를 해결하기 위해 bounding box에 대한 Loss를 늘리고 객체를 포함하지 않는 grid cell의 confidence score loss를 줄였다고 한다.
 
 
 
