@@ -27,9 +27,9 @@ PR Curve는 confidence level(신뢰도,여기선 IoU가 된다.)값의 변화에
 ## 입출력 과정
 1.먼저 입력 이미지를 448x448의 형태로 고정하고 입력 이미지를 NxN의 grid cell로 나눔(논문에서 7x7)   
 
-2.grid cell은 먼저 grid cell의 안에 object의 중심 있을 확률을 예측한다. 또한 각 grid cell은 B개의 bounding box를 예측한다.(x,y,w,h,confidence 그리드셀의 좌표를 0과 1사이로 normalization-정규화 했을 때 bounding box의 중심좌표 x , w h는 normalization 한 전체이미지 대비 너비와 높이) bounding box안에는 confidence라는 것이 있는데. 이것은 P(object)(그리드셀 안에 객체의 중심이 있을 확률)(와 IOU(실제 데이터와 예측 데이터 간)를 곱한 이다. 학습시 각 셀마다 생성된 bounding박스에서 confidence가 가장 큰 bounding box를 이용한다.  
+2.grid cell은 먼저 grid cell의 안에 object의 중심 있을 확률을 예측한다. 또한 각 grid cell은 B개의 bounding box를 예측한다.(x,y,w,h,confidence 그리드셀의 좌표를 0과 1사이로 normalization-정규화 했을 때 bounding box의 중심좌표 x y, w h는 normalization 한 전체이미지 대비 너비와 높이) bounding box안에는 confidence라는 것이 있는데. 이것은 P(object)(그리드셀 안에 객체의 중심이 있을 확률)(와 IOU(실제 데이터와 예측 데이터 간)를 곱한 이다. 학습시 각 셀마다 생성된 bounding박스에서 confidence가 가장 큰 bounding box를 이용한다.  
 
-3. 각 grid cell의 class 확률을 예측한다. 즉P(class∣object)를 계산한다. 테스트 시에는 이것과 P(object)와 IOU(실제 데이터와 예측 데이터 간)를 곱하여 confidence score을 구한다고 한다. 테스트에서 이것까지 곱하는 이유 객체의 존재, 위치의 정확성, 그리고 클래스의 정확성을 모두 고려한 종합적인 예측 성능을 구하기 위함이다.  
+3.각 grid cell의 class 확률을 예측한다. 즉P(class∣object)를 계산한다. 테스트 시에는 이것과 P(object)와 IOU(실제 데이터와 예측 데이터 간)를 곱하여 confidence score을 구한다고 한다. 테스트에서 이것까지 곱하는 이유 객체의 존재, 위치의 정확성, 그리고 클래스의 정확성을 모두 고려한 종합적인 예측 성능을 구하기 위함이다.  
 
 4.최종 출력은 NxNx(Bx5+C)가 된다. B는 grid cell당 예측한 bounding box의 갯수 이고 5는 x,y,w,h와 confidece C는 각 클래스별 확률을 의미한다. 즉 논문처럼 7x7의 그리드 셀로 나누고 각 셀마다 2개의 바운딩 박스를 생성하고 20개의 클래스가 있다면 출력은 7x7x30의 텐서가 된다.  
 
