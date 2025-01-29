@@ -93,3 +93,31 @@ convolution = torch.nn.Conv2d(
     bias=True,      # Whether to include a bias term
     padding_mode='zeros'  # How to pad (commonly zeros)
 )
+```
+
+![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/c9c47c63-65ba-4bd5-b895-158a8667dae9)
+> Source: Deep Learning for Natural Language Processing and Computer Vision – Yoon Daehee, Kim Donghwa, et al., page 343
+
+### Pooling Classes
+
+```python
+Pooling = torch.nn.MaxPool2d(
+    kernel_size,    # Size of the filter
+    stride,         # Stride - commonly 2
+    padding,        # Padding size
+    dilation=1      # Dilation rate
+    )
+```
+
+```python
+Pooling = torch.nn.AvgPool2d(
+    kernel_size,        # Size of the filter
+    stride,             # Stride - commonly 2
+    padding,            # Padding size
+    count_include_pad   # Whether to include padding in the average calculation (True/False)
+)
+    
+```
+![image](https://github.com/user-attachments/assets/b8ba6198-c3e4-4b63-b4e3-c282ee7191d6)
+
+> Source: Deep Learning for Natural Language Processing and Computer Vision – Yoon Daehee, Kim Donghwa, et al., page 346
