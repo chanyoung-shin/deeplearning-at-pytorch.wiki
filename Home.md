@@ -12,6 +12,8 @@
 
 [ResNet](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/ResNet)
 
+[ResNet_english](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/ResNet_English.ver)
+
 [RNN](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/RNN,LSTM)
 
 [LSTM](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/RNN,LSTM#lstm)
