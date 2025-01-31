@@ -1,5 +1,7 @@
 [CNN](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/CNN)
 
+[CNN_English](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/CNN_english.ver)
+
 [AlexNet](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/AlexNet)
 
 [VGG-16](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/VGG)
