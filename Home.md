@@ -16,7 +16,11 @@
 
 [RNN](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/RNN,LSTM)
 
+[RNN_english](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/RNN,LSTM_English.ver#rnn)
+
 [LSTM](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/RNN,LSTM#lstm)
+
+[LSTM_english](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/RNN,LSTM_English.ver#rlstm)
 
 [transformer](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/transformer)
 
