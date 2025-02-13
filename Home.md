@@ -26,6 +26,8 @@
 
 [Tokenaize, Embedding](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/Tokenaize,-Embedding)
 
+[Tokenaize, Embedding_English.ver](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/Tokenaize,-Embedding_English.ver)
+
 [gradient vanishing](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/gradient-vanishing)
 
 [YOLO](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/YOLO)
