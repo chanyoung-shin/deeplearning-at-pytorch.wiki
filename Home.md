@@ -24,6 +24,8 @@
 
 [transformer](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/transformer)
 
+[transformer_english](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/transformer_English.ver)
+
 [Tokenaize, Embedding](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/Tokenaize,-Embedding)
 
 [Tokenaize, Embedding_English.ver](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/Tokenaize,-Embedding_English.ver)
