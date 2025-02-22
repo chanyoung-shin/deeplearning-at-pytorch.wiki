@@ -31,3 +31,5 @@
 [gradient vanishing](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/gradient-vanishing)
 
 [YOLO](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/YOLO)
+
+[YOLO_english](https://github.com/chanyoung-shin/deeplearning-at-pytorch/wiki/YOLO_English.ver)
