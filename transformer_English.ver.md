@@ -23,7 +23,7 @@ Then \(\mathbf{a} \cdot \mathbf{b} = 2\), whereas \(\mathbf{a} \cdot \mathbf{c} 
 
 ---
 
-## Attention Mechanism
+## Attention Mechanism(self-attention)
 
 The **attention mechanism** is an interaction between the **encoder** and **decoder** that focuses on the most relevant parts of an input sequence, allowing the model to better understand the context and produce coherent outputs.
 
