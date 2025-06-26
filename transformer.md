@@ -75,7 +75,7 @@ a*b=2, a*c=1 당연히 a와 b의 관계성이 더 높으므로 내적도 a와c�
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/6c6f74fd-c009-4789-94cb-4d66648dbed4)
 > 출처:자연어처리와 컴퓨터비전 심층학습-윤대희,김동화 등 page:365
 
-이 식은 쿼리, 키, 값 벡터를 내적헤 어텐션 스코어를 구하고 루트d로 나눠 보정된 스코어값을 구하는 식이다. 루트 d로 나누는 이유는 벡터 차원이 커질 때 스코어값이 같이 커져 모델 학습이 잘 안되는 문제를 완화하기위해 나눈다.(값이 커지면 소프트 멕스 함수에서의 기울기가 작아지기 때문)(기존 차원을 헤드의 개수로 나눈 k벡터의 차원)
+이 식은 쿼리, 키, 값 벡터를 내적헤 어텐션 스코어를 구하고 루트d로 나눠 보정된 스코어값을 구하는 식이다. 루트 d로 나누는 이유는 벡터 차원이 커질 때 스코어값이 같이 커져 모델 학습이 잘 안되는 문제를 완화하기위해 나눈다.(값이 커지면 소프트 멕스 함수에서의 기울기가 작아지기 때문)(기존 차원을 헤드의 개수로 나눈 k벡터의 차원) 또한 루트d로 나누는 이유도 분산이 그만큼 중가하기떄문에 나눠주는 것이다. 
 
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/93049dba-8e7e-4015-ac9a-0d8bbfc41345)
 ![image](https://github.com/chanyoung-shin/deeplearning-at-pytorch/assets/165111440/27b62ae8-6dae-4922-9ee3-cb498b15a61b)
