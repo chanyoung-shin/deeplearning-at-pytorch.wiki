@@ -29,3 +29,6 @@ All vectors created in this way are added together to create a context vector, a
 
 ##Types of attention mechanisms
 
+## Storong to Gradient Vanishing
+
+In the original seq2seq, the loss generated from h6 must go through a long path of h6->h5->h4->h3->h2->h1 to be transferred to h1. However, in the attention mechanism, a short path is created between h6 and h1 (h1 is included in the calculation formula for deriving h6), and through this, the loss is transferred to h1 almost directly.
